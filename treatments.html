@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treatments - Vitafit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("{{ url_for('static', filename='bg.png') }}");
+             background-size: cover;
+             background-position: center;
+             background-attachment: fixed;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 36px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: linear-gradient(90deg, #ff8c00, #ff4500);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background 0.3s ease;
+            box-shadow: 0px 4px 10px rgba(255, 69, 0, 0.4);
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #ff4500, #ff8c00);
+    transform: scale(1.1);
+        }
+
+        .medicine-list {
+            margin: 20px 0;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .medicine-item {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e7f3fe;
+            border-radius: 5px;
+            color: #31708f;
+        }
+
+        .voice-button {
+            margin-top: 20px;
+            background-color: orange;
+            width: 150px;
+            height: 50px;
+            border-radius: 5px;
+            font-size: 16px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .voice-button:hover {
+            background-color: #e68a00;
+        }
+    </style>
+</head>
+<body>
+    <h1>Treatments</h1>
+    <input type="text" id="deficiencyInput" placeholder="Enter deficiency (e.g., vitamin c)">
+    <button onclick="fetchMedicines()">suggestions</button>
+    
+    <div class="medicine-list" id="medicineList"></div>
+    
+    <button class="voice-button" onclick="generateVoice()">Play Health Tips</button>
+    
+    <script>
+        function fetchMedicines() {
+            const deficiency =  document.getElementById('deficiencyInput').value.trim().toLowerCase().replace(/\s+/g, ''); // Normalize input // Normalize input to lowercase
+
+            // Mock data for medicines
+            const MOCK_DATA = {
+                vitamina: ["Food that are rich in Vitamin A:", "Sweet potato", "Carrot","Spinach","Mangoes"],
+                vitamind: ["Food that are rich in Vitamin D:", "Cod liver oil", "Salmon","Eggyolk","Also get sufficient sunlight"],
+                vitaminc: ["Food that are rich in Vitamin C:", "Citrus","Brocolli","Tomato","In case of smokers, reduce smoking"],
+                vitaminb: ["Food that are rich in Vitamin B:", "Chicken", "Milk","Yougart","Fermented Soy products"],
+                vitamine: ["Food that are rich in Vitamin E:", "Almond", "Hazelnut","Peanut","Avocado"],
+                vitamink: ["Food that are rich in Vitamin K:", "Dry roasted cashews", "Fermented Soybean","Raw Spinach","Soyabean Oil"],
+            };
+
+            const medicineList = document.getElementById('medicineList');
+            medicineList.innerHTML = '';
+
+            // Check if the deficiency exists in the mock data
+            if (MOCK_DATA[deficiency]) {
+                MOCK_DATA[deficiency].forEach(medicine => {
+                    const div = document.createElement('div');
+                    div.className = 'medicine-item';
+                    div.textContent = medicine;
+                    medicineList.appendChild(div);
+                });
+            } else {
+                medicineList.textContent = 'No medicines found for this deficiency.';
+            }
+        }
+
+
+        function generateVoice() {
+            const speech = new SpeechSynthesisUtterance();
+            speech.text = "Remember to take your medicines as prescribed. Eat a balanced diet, exercise regularly, and stay hydrated for good health.";
+            speech.lang = "en-US";
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+</body>
+</html>
+
